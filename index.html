@@ -18,10 +18,11 @@
 
         <dialog>
             <form method="dialog">
+                <div class="errormessage"></div>
                 <label for="bookName">Book Name: </label>
                 <input type="text" id="bookName" name="bookName" required>
                 <label for="bookAuthor">Author: </label>
-                <input id="bookAuthor" type="text" name="bookAuthor" required>
+                <input id="bookAuthor" type="text" name="bookAuthor" required maxlength="5">
 
 
                 <button id="confirmForm">Confirm</button>

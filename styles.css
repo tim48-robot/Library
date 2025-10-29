@@ -87,3 +87,12 @@ form[method="dialog"]{
     display:flex;
     flex-direction: column;
 }
+
+input:invalid{
+    border: 2px solid red;
+}
+
+input:invalid:focus{
+    border: 2px solid rgb(107, 0, 0);
+    outline: none;
+}

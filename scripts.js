@@ -6,6 +6,7 @@ const form = document.querySelector("form");
 const dialog = document.querySelector("dialog");
 const bookNameUser = document.querySelector("#bookName");
 const bookAuthorUser = document.querySelector("#bookAuthor");
+const errorMessage = document.querySelector(".errorMessage");
 
 function Book(name, author){
     this.name = name;
@@ -95,5 +96,31 @@ buttonConfirm.addEventListener("click", (event) => {
 })
 
 
+bookAuthorUser.addEventListener("input", () => {
+    bookAuthorUser.setCustomValidity("");
+    if (!bookAuthorUser.validity.valid){
+        return;
+    }
+
+    else if (bookAuthorUser.validity.valueMissing){
+        errorMessage.textContent = "Bang belum ditulis"
+    }
+
+    else if(!bookAuthorUser.value.endsWith("@gmail.com")){
+        bookAuthorUser.setCustomValidity("HEYYY BUKAN gmail ")
+        return;
+    }
+
+    else if(bookAuthorUser.validity.tooShort){
+        bookAuthorUser.setCustomValidity(`Not long enough, you have just entered ${bookAuthorUser.value.length}`);
+        console.log(bookAuthorUser.minLength);
+        return;
+    }
+
+    // if (!bookAuthorUser.checkValidity()){
+    //     bookAuthorUser.setCustomValidity("Belum valid hoi wildan");
+    // }
+
+})
 
 
